@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Store | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #a8a8a8;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+        perspective: 900px;
+      }
+      header img {
+        width: min(400px, 80vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: drop-shadow(0 0 30px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 24px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.8rem Orbitron,
+          sans-serif;
+        color: #f4f4f4;
+        background: #080808;
+        border: 1px solid #888;
+        padding: 11px 18px;
+        cursor: pointer;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover,
+      .btn[aria-pressed="true"] {
+        background: #fff;
+        color: #000;
+      }
+      header .btn {
+        margin-top: 20px;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+        min-height: 80vh;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      #search {
+        width: 100%;
+        padding: 14px;
+        background: #000;
+        border: 1px solid #777;
+        color: #fff;
+        font: inherit;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 18px 0 30px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: #0d0d0df0;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-8px);
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 60px;
+        left: -100px;
+        transform: skewX(-20deg);
+        background: #ffffff1c;
+        transition: left 0.6s;
+        pointer-events: none;
+      }
+      .card:hover::after {
+        left: 120%;
+      }
+      .art {
+        height: 130px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle, #333, #0d0d0d 70%);
+        margin-bottom: 18px;
+      }
+      .art img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        opacity: 0.8;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+      .card .btn {
+        margin-top: 14px;
+      }
+      dialog {
+        margin: auto;
+        width: min(480px, 92vw);
+        background: #0d0d0d;
+        color: #fff;
+        border: 1px solid #fff;
+        padding: 30px;
+      }
+      dialog::backdrop {
+        background: #000c;
+      }
+      dialog .btn {
+        margin: 20px 10px 0 0;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::after {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Store</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <img id="logo" src="logo.png" alt="RGN Store emblem" />
+      <h1>RGN Store</h1>
+      <p>Products and resources from RGN Laboratory.</p>
+      <a class="btn" href="#shop">Browse the store</a>
+    </header>
+    <section id="shop">
+      <h2>Find a product</h2>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search products"
+        aria-label="Search products"
+      />
+      <div class="tabs"></div>
+      <div class="grid" aria-live="polite"></div>
+    </section>
+    <dialog aria-labelledby="dt">
+      <h3 id="dt"></h3>
+      <p id="dd"></p>
+      <p id="dp"></p>
+      <a class="btn" id="buy" target="_blank" rel="noopener">Buy now</a
+      ><button class="btn" id="close">Close</button>
+    </dialog>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      /* ADD PRODUCTS HERE. Leave buy "" until it is on sale. price is text, such as "₹199" or "Free". */
+      const PRODUCTS = [
+        {
+          name: "Software and licences",
+          cat: "Software",
+          text: "Applications and licences from RGN Laboratory.",
+          price: "",
+          buy: "",
+        },
+        {
+          name: "Digital downloads",
+          cat: "Downloads",
+          text: "Files and tools you can download.",
+          price: "",
+          buy: "",
+        },
+        {
+          name: "Learning resources and e-books",
+          cat: "Education",
+          text: "Guides and books on science and engineering.",
+          price: "",
+          buy: "",
+        },
+        {
+          name: "Engineering and electronics",
+          cat: "Hardware",
+          text: "Physical products and parts.",
+          price: "",
+          buy: "",
+        },
+        {
+          name: "Creative assets",
+          cat: "Assets",
+          text: "Digital resources for your own projects.",
+          price: "",
+          buy: "",
+        },
+      ];
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches,
+        d = $("dialog"),
+        tabs = $(".tabs");
+      let cat = "All";
+      const el = (tag, text, cls) => {
+        const e = document.createElement(tag);
+        e.textContent = text || "";
+        if (cls) e.className = cls;
+        return e;
+      };
+      function open(p) {
+        $("#dt").textContent = p.name;
+        $("#dd").textContent = p.text;
+        $("#dp").textContent = p.buy
+          ? "Price: " + p.price
+          : "Not on sale yet. Coming soon.";
+        $("#buy").hidden = !p.buy;
+        if (p.buy) $("#buy").href = p.buy;
+        d.showModal();
+      }
+      function show() {
+        const q = $("#search").value.toLowerCase(),
+          list = PRODUCTS.filter(
+            (p) =>
+              (cat === "All" || p.cat === cat) &&
+              (p.name + " " + p.text).toLowerCase().includes(q),
+          );
+        $(".grid").replaceChildren(
+          ...list.map((p) => {
+            const a = el("article", "", "card"),
+              art = el("div", "", "art"),
+              i = el("img"),
+              b = el("button", "View details", "btn");
+            i.src = "logo.png";
+            i.alt = "";
+            art.append(i);
+            b.onclick = () => open(p);
+            a.append(
+              art,
+              el("h3", p.name),
+              el("p", p.text),
+              el("strong", p.buy ? p.price : "Coming soon"),
+              el("br"),
+              b,
+            );
+            return a;
+          }),
+        );
+        if (!list.length)
+          $(".grid").append(
+            el("p", "No products match. Try another word or choose All."),
+          );
+      }
+      for (const k of ["All", ...new Set(PRODUCTS.map((p) => p.cat))]) {
+        const b = el("button", k, "btn");
+        b.setAttribute("aria-pressed", k === cat);
+        b.onclick = () => {
+          cat = k;
+          [...tabs.children].forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+          show();
+        };
+        tabs.append(b);
+      }
+      $("#search").oninput = show;
+      $("#close").onclick = () => d.close();
+      show();
+      const cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        mx = 0;
+      const S = Array.from({ length: 40 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random(),
+      }));
+      function draw(t) {
+        c.clearRect(0, 0, W, H);
+        for (const [i, q] of S.entries()) {
+          const s = q.z * 16,
+            x = q.x * W + mx * q.z * 50,
+            y =
+              ((((q.y * H - t * q.z * 0.012 - scrollY * q.z * 0.35) %
+                (H + 80)) +
+                H +
+                80) %
+                (H + 80)) -
+              40,
+            f = Math.cos(t / 900 + i);
+          c.strokeStyle = `rgba(255,255,255,${q.z * 0.15})`;
+          c.beginPath();
+          if (i % 2) {
+            c.ellipse(x, y, Math.abs(f) * s, s, 0, 0, 7);
+          } else {
+            c.moveTo(x, y - s);
+            c.lineTo(x + s * f, y);
+            c.lineTo(x, y + s);
+            c.lineTo(x - s * f, y);
+            c.closePath();
+          }
+          c.stroke();
+        }
+        if (!still) requestAnimationFrame(draw);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        if (still) draw(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(draw);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 30}deg) rotateX(${-my * 30}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
